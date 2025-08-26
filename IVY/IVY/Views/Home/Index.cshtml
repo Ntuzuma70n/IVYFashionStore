@@ -1,0 +1,383 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    bool isAuthenticated = User.Identity.IsAuthenticated;
+    string userName = User.Identity.Name;
+}
+
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+<header class="navbar">
+    <div class="d-flex justify-content-between align-items-center w-100">
+        <a asp-controller="Home" asp-action="Index" class="logo d-flex align-items-center" style="text-decoration: none; color: white;">
+            <img src="/images/ivy-removebg-preview.png" alt="Logo" style="height: 30px; margin-right: 10px;">
+            IVY Fashion Store
+        </a>
+
+    <nav class="nav-links d-flex align-items-center">
+        <a asp-controller="Home" asp-action="Index" class="mx-2">New & Featured</a>
+        @if (isAuthenticated)
+        {
+            <a asp-controller="Home" asp-action="Gallery" class="mx-2">Men</a>
+            <a asp-controller="Home" asp-action="Woman" class="mx-2">Woman</a>
+            <a asp-controller="Home" asp-action="Cart" class="mx-2">Cart</a>
+        }
+    </nav>
+
+    <div class="d-flex align-items-center">
+        <div class="nav-icons mr-3">
+           
+            @if (isAuthenticated)
+            {
+                <a asp-controller="Home" asp-action="UserLogin">
+                    <i class="fas fa-user mx-2"></i>
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Home" asp-action="UserLogin">
+                    <i class="fas fa-user mx-2"></i>
+                </a>
+            }
+            @if (isAuthenticated)
+            {
+              
+            }
+            else
+            {
+                <a asp-controller="Home" asp-action="UserLogin">
+                    <i class="fas fa-shopping-cart mx-2"></i>
+                </a>
+            }
+        </div>
+        @if (isAuthenticated)
+        {
+            <div class="d-flex align-items-center">
+                <span class="me-2">Welcome, @userName</span>
+                <a asp-controller="Home" asp-action="Logout" class="btn btn-dark text-white">Logout</a>
+            </div>
+        }
+        else
+        {
+            <a asp-controller="Home" asp-action="UserLogin" class="btn btn-dark text-white">Login</a>
+        }
+    </div>
+</header>
+
+<section class="hero">
+    <p class="tagline">Experience fashion like never before</p>
+    <h1 class="hero-title">Elevate Your Style With Fashion Store: Where Fashion Meets Passion</h1>
+    <p class="hero-desc">
+        Discover a world of fashion-forward trends, curated collections, and timeless pieces that inspire.
+        Unleash your inner fashionista and embark on a journey of confidence, elegance and impeccable style.
+    </p>
+
+    @if (isAuthenticated)
+    {
+        <a asp-controller="Home" asp-action="Gallery" class="cta-button">Start Shopping</a>
+    }
+    else
+    {
+        <a asp-controller="Home" asp-action="UserLogin" class="cta-button">Start Shopping</a>
+    }
+
+    <div class="scrolling-gallery">
+        <div class="scrolling-wrapper">
+            <div class="scroll-card">
+                <img src="/images/blacktrackmembers2.jpg" alt="Look 1" />
+                <div class="scroll-caption">Streetwear Vibe</div>
+            </div>
+            <div class="scroll-card">
+                <img src="/images/SliderPick.jpg" alt="Look 1" />
+                <div class="scroll-caption">Urban Style</div>
+            </div>
+            <div class="scroll-card">
+                <img src="/images/WomanCut.jpg" alt="Look 1" />
+                <div class="scroll-caption">Elegant Wear</div>
+            </div>
+            <div class="scroll-card">
+                <img src="/images/pinkgirlhod.jpg" alt="Look 1" />
+                <div class="scroll-caption">Classic Neutrals</div>
+            </div>
+            <div class="scroll-card">
+                <img src="/images/GangPic.jpg" alt="Look 1" />
+                <div class="scroll-caption">Spring Colors</div>
+            </div>
+            <div class="scroll-card">
+                <img src="/images/GangPic2.jpg" alt="Look 1" />
+                <div class="scroll-caption">Denim Staples</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="collections">
+    <h2>Explore Our Latest Collections For You</h2>
+    <div class="collections-grid">
+        <div class="collection-card">
+            <img src="/images/Hoodi.jpg" alt="Look 1" />
+            <div class="overlay">
+                <h3>Collection For Couples</h3>
+                <p>Our Collection for Couples features coordinated designs and patterns...</p>
+            </div>
+        </div>
+        <div class="collection-card">
+            <img src="/images/WTgirl3.jpg" alt="Look 1" />
+            <div class="overlay">
+                <h3>Sheer Bomber Jacket</h3>
+                <p>Introducing our stylish and versatile shear clear-caped bomber jacket</p>
+                <a href="#">Shop now</a>
+            </div>
+        </div>
+        <div class="collection-card">
+            <img src="/images/girlhoodi.jpg" alt="Look 1" />
+            <h3>Leather Watch Collection</h3>
+        </div>
+        <div class="collection-card">
+            <img src="/images/tote.jpg" alt="Look 1" />
+            <h3>New Tote Bags Collection</h3>
+        </div>
+    </div>
+</section>
+
+<section class="arrivals">
+    <h2>Latest Arrivals By Categories</h2>
+    <div class="categories">
+        <button class="category-btn active" data-category="Shirts">Shirts</button>
+        <button class="category-btn" data-category="Shorts">Shorts</button>
+        <button class="category-btn" data-category="Jackets">Jackets</button>
+        <button class="category-btn" data-category="Hoodies">Hoodies</button>
+        <button class="category-btn" data-category="Trousers">Trousers</button>
+        <button class="category-btn" data-category="Shoes">Shoes</button>
+        <button class="category-btn" data-category="Accessories">Accessories</button>
+    </div>
+
+    <div class="products">
+        <div class="product-card" data-category="Shirts">
+            <img src="/images/ZebraMen.jpg" alt="Shirt" />
+            <h4>Levi's Dri-FIT</h4>
+            <p>Men's T-shirt</p>
+            <button class="add-to-cart">Limited Edition</button>
+        </div>
+
+        <div class="product-card" data-category="Jackets">
+            <img src="/images/ucansi.jpg" alt="Look 1" />
+            <h4>Levis Stripes</h4>
+            <p>Men's T-shirt</p>
+            <button class="add-to-cart">Limited Edition</button>
+        </div>
+        <div class="product-card" data-category="Jackets">
+            <img src="/images/img3.jpg" alt="Look 1" />
+            <h4>H&M Regular Fit</h4>
+            <p>Men's T-shirt</p>
+            <button class="add-to-cart">Limited Edition</button>
+        </div>
+        <div class="product-card" data-category="Shirts">
+            <img src="/images/pinkgirlhod.jpg" alt="Look 1" />
+            <h4>Jack & Jones</h4>
+            <p>Men's T-shirt</p>
+            <button class="add-to-cart">Limited Edition</button>
+        </div>
+        <div class="product-card" data-category="Hoodies">
+            <img src="/images/img9.jpg" alt="Look 1" />
+            <h4>Jack & Jones</h4>
+            <p>Men's T-shirt</p>
+            <button class="add-to-cart">Limited Edition</button>
+        </div>
+        <div class="product-card" data-category="Accessories">
+            <img src="/images/img8.jpg" alt="Look 1" />
+            <h4>Jack & Jones</h4>
+            <p>Men's T-shirt</p>
+            <button class="add-to-cart">Limited Edition</button>
+        </div>
+        <div class="product-card" data-category="Trousers">
+            <img src="/images/img5.jpg" alt="Look 1" />
+            <h4>Jack & Jones</h4>
+            <p>Men's T-shirt</p>
+            <button class="add-to-cart">Limited Edition</button>
+        </div>
+    </div>
+</section>
+
+<section class="featured">
+    <h2>Featured</h2>
+    <div class="featured-grid">
+        <div class="featured-card" style="background-image: url('/images/Limited Edition2 Cap.jpg');">
+            <div class="featured-overlay">
+                <h3>Bottega Veneta Women Exclusive Series</h3>
+                <a href="#">Shop Now</a>
+            </div>
+        </div>
+        <div class="featured-card" style="background-image: url('/images/Limited EditionCap.jpg');">
+            <div class="featured-overlay">
+                <h3>John Lewis: Any Day Collections</h3>
+                <a href="#">Shop Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="promo">
+    <div class="promo-content">
+        <h3>Save 50% this Holiday season</h3>
+        <p>It's time to revamp your fashion game without breaking the bank. Dive into our exclusive 50% off sale and discover unbeatable deals on the most coveted styles.</p>
+        @if (isAuthenticated)
+        {
+            <a asp-controller="Home" asp-action="Gallery" class="promo-btn">Shop Now</a>
+        }
+        else
+        {
+            <a asp-controller="Home" asp-action="UserLogin" class="promo-btn">Shop Now</a>
+        }
+    </div>
+    <img src="/images/FAQ1.jpg" alt="Look 1" style="width:300px; height:auto;" />
+
+</section>
+<!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>IVY Fashion Store</h4>
+            <p>Leading a remarkable fashion experience that creates more happy in the world.</p>
+        </div>
+        <div>
+            <h5>Shop</h5>
+            <ul>
+                <li>@Html.ActionLink("Men's Product", "Gallery", "Home")</li>
+                <li>@Html.ActionLink("Women's Product", "Woman", "Home")</li>
+                <li>@Html.ActionLink("Summer Edition", "Gallery", "Home")</li>
+            </ul>
+        </div>
+        <div>
+            <h5>Company</h5>
+            <ul>
+                <li>@Html.ActionLink("About Us", "About", "Home")</li>
+                <li>Investors</li>
+                <li>News</li>
+            </ul>
+        </div>
+        <div>
+            <h5>Support</h5>
+            <ul>
+                <li>Our Social Media</li>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/ivy.apparelsa" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://www.instagram.com/ivy.apparelsa/#" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://twitter.com/ivyapparelsa" target="_blank">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@@ivy.apparelsa" target="_blank">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+
+
+                </div>
+        </div>
+        </ul>
+    </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 IVY Fashion Store. All rights reserved.</p>
+
+    </div>
+
+</footer>
+
+<script>
+    function adjustScrollSpeed() {
+        const wrapper = document.querySelector('.scrolling-wrapper');
+        if (!wrapper) return;
+
+        let width = window.innerWidth;
+
+        if (width < 768) {
+            wrapper.style.animationDuration = '20s';
+        } else if (width >= 768 && width <= 1024) {
+            wrapper.style.animationDuration = '30s';
+        } else {
+            wrapper.style.animationDuration = '40s';
+        }
+    }
+
+    function enableSwipeScroll() {
+        const wrapper = document.querySelector('.scrolling-wrapper');
+        let isDown = false;
+        let startX, scrollLeft;
+
+        if (!wrapper) return;
+
+        wrapper.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - wrapper.offsetLeft;
+            scrollLeft = wrapper.scrollLeft;
+        });
+
+        wrapper.addEventListener('mouseleave', () => isDown = false);
+        wrapper.addEventListener('mouseup', () => isDown = false);
+
+        wrapper.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - wrapper.offsetLeft;
+            const walk = (x - startX) * 2;
+            wrapper.scrollLeft = scrollLeft - walk;
+        });
+
+        wrapper.addEventListener('touchstart', (e) => {
+            isDown = true;
+            startX = e.touches[0].pageX - wrapper.offsetLeft;
+            scrollLeft = wrapper.scrollLeft;
+        });
+
+        wrapper.addEventListener('touchend', () => isDown = false);
+
+        wrapper.addEventListener('touchmove', (e) => {
+            if (!isDown) return;
+            const x = e.touches[0].pageX - wrapper.offsetLeft;
+            const walk = (x - startX) * 2;
+            wrapper.scrollLeft = scrollLeft - walk;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        adjustScrollSpeed();
+        enableSwipeScroll();
+    });
+     // Add rotating effect to social icons on hover
+            const socialIcons = document.querySelectorAll('.social-icons i');
+            socialIcons.forEach(icon => {
+                icon.addEventListener('mouseenter', () => {
+                    icon.style.animation = 'rotate 1s ease';
+                });
+
+                icon.addEventListener('mouseleave', () => {
+                    icon.style.animation = '';
+                });
+            });
+
+    window.addEventListener('resize', adjustScrollSpeed);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('.category-btn');
+        const products = document.querySelectorAll('.product-card');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                buttons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const category = button.getAttribute('data-category');
+
+                products.forEach(product => {
+                    const productCategory = product.getAttribute('data-category');
+                    product.style.display = (category === productCategory) ? 'block' : 'none';
+                });
+            });
+        });
+    });
+</script>

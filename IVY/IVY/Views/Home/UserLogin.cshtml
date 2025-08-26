@@ -1,0 +1,300 @@
+﻿@model IVY.Models.UserRegistration
+
+@{
+    ViewData["Title"] = "UserLogin";
+}
+
+<link rel="stylesheet" href="/css/site.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- ===== HEADER ===== -->
+<header class="navbar d-flex justify-content-between align-items-center px-4">
+    <a asp-controller="Home" asp-action="Index" class="logo">
+        <img src="/images/ivy-removebg-preview.png" alt="Logo" style="height: 30px; vertical-align: middle; margin-right: 10px;">
+        IVY Fashion Store
+    </a>
+</header>
+
+<!-- ===== LOGIN SECTION ===== -->
+<section class="login-section">
+    <div class="login-overlay"></div>
+
+    <form asp-controller="Home" asp-action="UserLogin" method="post" class="login-form-container">
+        @Html.AntiForgeryToken()
+
+        <h2>Welcome Back</h2>
+
+        <div asp-validation-summary="ModelOnly" class="validation-error mb-3"></div>
+
+        <div class="form-floating mb-3">
+            <input asp-for="Email" class="form-control" placeholder=" " />
+            <label asp-for="Email">Email Address</label>
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-floating mb-4">
+            <input asp-for="Password" class="form-control" placeholder=" " type="password" />
+            <label asp-for="Password">Password</label>
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-login">Login</button>
+
+        <div class="text-center mt-3">
+            <a asp-controller="Home" asp-action="UserRegister" class="text-dark">
+                Don't have an account? <strong>Register</strong>
+            </a>
+        </div>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>IVY Fashion Store</h4>
+            <p>Leading a remarkable fashion experience that creates more happy in the world.</p>
+        </div>
+        <div>
+            <h5>Shop</h5>
+            <ul>
+                <li>@Html.ActionLink("Men's Product", "Gallery", "Home")</li>
+                <li>@Html.ActionLink("Women's Product", "Woman", "Home")</li>
+                <li>@Html.ActionLink("Summer Edition", "Gallery", "Home")</li>
+            </ul>
+        </div>
+        <div>
+            <h5>Company</h5>
+            <ul>
+                <li>@Html.ActionLink("About Us", "About", "Home")</li>
+                <li>Investors</li>
+                <li>News</li>
+            </ul>
+        </div>
+        <div>
+            <h5>Support</h5>
+            <ul>
+                <li>Our Social Media</li>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/ivy.apparelsa" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://www.instagram.com/ivy.apparelsa/#" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://twitter.com/ivyapparelsa" target="_blank">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@@ivy.apparelsa" target="_blank">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+
+
+                </div>
+        </div>
+        </ul>
+    </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 IVY Fashion Store. All rights reserved.</p>
+
+    </div>
+
+</footer>
+
+<!-- ===== LOGIN STYLES ===== -->
+<style>
+    .login-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        background: url('/images/img11.jpg') center/cover no-repeat;
+        position: relative;
+    }
+
+    .login-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        backdrop-filter: blur(8px);
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .login-form-container {
+        position: relative;
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+    }
+
+        .login-form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #333;
+        }
+
+    /* Fixed Form Floating Styles */
+    .form-floating {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+        .form-floating input {
+            width: 100%;
+            padding: 16px 15px 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            background: white;
+            font-size: 16px;
+            height: 55px;
+        }
+
+        .form-floating label {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #888;
+            transition: 0.2s ease all;
+            pointer-events: none;
+        }
+
+        .form-floating input:focus {
+            outline: none;
+            border-color: #666;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+
+            .form-floating input:focus + label,
+            .form-floating input:not(:placeholder-shown) + label {
+                top: 12px;
+                transform: translateY(0);
+                font-size: 12px;
+                color: #333;
+                font-weight: 500;
+            }
+
+    .btn-login {
+        width: 100%;
+        background-color: black;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        margin-top: 10px;
+    }
+
+        .btn-login:hover {
+            background-color: #222;
+        }
+
+    .validation-error {
+        display: block;
+        margin-top: 5px;
+        font-size: 14px;
+        color: #dc3545;
+    }
+
+    .text-danger {
+        font-size: 14px;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    footer {
+        background: #333;
+        color: white;
+        padding: 4rem 2rem;
+        margin-top: 6rem;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+        .footer-grid h4, .footer-grid h5 {
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+        }
+
+        .footer-grid li {
+            margin-bottom: 0.8rem;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+            .footer-grid li:hover {
+                color: #6c63ff;
+            }
+
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 3rem auto 0;
+        text-align: center;
+        padding-top: 2.5rem;
+        border-top: 1px solid #555;
+    }
+
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+        font-size: 1.8rem;
+    }
+
+        .social-icons i {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+            .social-icons i:hover {
+                color: #6c63ff;
+                transform: translateY(-5px) scale(1.2);
+            }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (ViewBag.Message != null)
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Login Failed',
+                    text: "@ViewBag.Message",
+                    confirmButtonColor: '#000'
+                });
+            });
+        </script>
+    }
+}
