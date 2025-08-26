@@ -1,0 +1,926 @@
+﻿@{
+    ViewData["Title"] = "About";
+    bool isAuthenticated = User.Identity.IsAuthenticated;
+    string userName = User.Identity.Name;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - IVY Fashion</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header/Navigation Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+            .logo img {
+                height: 30px;
+                vertical-align: middle;
+                margin-right: 10px;
+            }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+            .nav-links a {
+                text-decoration: none;
+                color: #333;
+                font-weight: 500;
+                transition: color 0.3s;
+            }
+
+                .nav-links a:hover {
+                    color: #6c63ff;
+                }
+
+        .nav-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.2rem;
+        }
+
+            .nav-icons a {
+                color: #333;
+                text-decoration: none;
+            }
+
+        /* About Us Hero Section */
+        .about-hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(120deg, #575151, #120B0B);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .about-hero::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,138.7C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+                background-size: cover;
+                background-position: center;
+                animation: wave 12s linear infinite;
+            }
+
+            .about-hero h1 {
+                font-size: 4rem;
+                margin-bottom: 1.5rem;
+                font-weight: 800;
+                letter-spacing: 3px;
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+                animation: fadeInDown 1.5s ease;
+                position: relative;
+            }
+
+            .about-hero p {
+                font-size: 1.4rem;
+                max-width: 800px;
+                margin: 0 auto;
+                animation: fadeInUp 1.5s ease 0.5s both;
+                position: relative;
+            }
+
+        /* About Content Styles */
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .about-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8rem;
+            gap: 4rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+            .about-section.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        .about-text {
+            flex: 1;
+        }
+
+            .about-text h2 {
+                font-size: 2.5rem;
+                margin-bottom: 1.5rem;
+                color: #4a43b9;
+                position: relative;
+                display: inline-block;
+            }
+
+                .about-text h2::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -10px;
+                    left: 0;
+                    width: 60px;
+                    height: 4px;
+                    background: #6c63ff;
+                    border-radius: 2px;
+                }
+
+            .about-text p {
+                font-size: 1.1rem;
+                line-height: 1.8;
+                margin-bottom: 1.5rem;
+                color: #444;
+            }
+
+        .about-image {
+            flex: 1;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 400px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(45deg, #2A2A57, #E8E8E8 );
+            color: white;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(45deg, #2A2A57, #E8E8E8 );
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .founder-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* Team Section */
+        .team-section {
+            text-align: center;
+            margin: 6rem 0;
+        }
+
+            .team-section h2 {
+                font-size: 2.8rem;
+                margin-bottom: 3rem;
+                color: #4a43b9;
+                position: relative;
+                display: inline-block;
+            }
+
+                .team-section h2::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -15px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 80px;
+                    height: 4px;
+                    background: #6c63ff;
+                    border-radius: 2px;
+                }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+            .team-member:hover {
+                transform: translateY(-15px) rotate(2deg);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            }
+
+            .team-member::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: linear-gradient(90deg, #2A2A57, #E8E8E8);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.4s ease;
+            }
+
+            .team-member:hover::before {
+                transform: scaleX(1);
+            }
+
+            .team-member img {
+                width: 150px;
+                height: 150px;
+                border-radius: 50%;
+                object-fit: cover;
+                margin-bottom: 1.5rem;
+                border: 4px solid #6c63ff;
+                transition: all 0.4s ease;
+                filter: grayscale(0.3);
+            }
+
+            .team-member:hover img {
+                filter: grayscale(0);
+                transform: scale(1.05);
+            }
+
+        /* Values Section */
+        .values-section {
+            background: white;
+            border-radius: 20px;
+            padding: 4rem;
+            margin: 6rem 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+            .values-section.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .values-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: linear-gradient(90deg, #2A2A57, #E8E8E8, #6c63ff);
+                background-size: 200% 100%;
+                animation: gradientShift 3s ease infinite;
+            }
+
+            .values-section h2 {
+                font-size: 2.8rem;
+                margin-bottom: 1.5rem;
+                color: #4a43b9;
+            }
+
+            .values-section > p {
+                font-size: 1.2rem;
+                max-width: 700px;
+                margin: 0 auto 3rem;
+                color: #666;
+            }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .value-card {
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e6e9ff 100%);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+            .value-card:hover {
+                transform: translateY(-10px) scale(1.03);
+                box-shadow: 0 15px 30px rgba(108, 99, 255, 0.2);
+            }
+
+            .value-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(108, 99, 255, 0.1) 0%, rgba(74, 67, 185, 0.1) 100%);
+                opacity: 0;
+                transition: opacity 0.4s ease;
+            }
+
+            .value-card:hover::before {
+                opacity: 1;
+            }
+
+            .value-card i {
+                font-size: 3rem;
+                color: #6c63ff;
+                margin-bottom: 1.5rem;
+                transition: all 0.4s ease;
+            }
+
+            .value-card:hover i {
+                transform: rotate(15deg) scale(1.2);
+            }
+
+            .value-card h3 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                color: #4a43b9;
+            }
+
+            .value-card p {
+                color: 666;
+                line-height: 1.6;
+            }
+
+        /* Footer Styles */
+        footer {
+            background: #333;
+            color: white;
+            padding: 4rem 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+            .footer-grid h4, .footer-grid h5 {
+                margin-bottom: 1.5rem;
+                color: #fff;
+            }
+
+            .footer-grid ul {
+                list-style: none;
+            }
+
+            .footer-grid li {
+                margin-bottom: 0.8rem;
+                color: #ccc;
+                transition: color 0.3s ease;
+            }
+
+                .footer-grid li:hover {
+                    color: #6c63ff;
+                }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid #555;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+            .social-icons i {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+
+                .social-icons i:hover {
+                    color: #6c63ff;
+                    transform: translateY(-5px) scale(1.2);
+                }
+
+        /* Animations - FIXED SYNTAX ERRORS */
+        @@keyframes fadeInDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        @@keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        @@keyframes float {
+            0%
+
+        {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @@keyframes pulse {
+            0%
+
+        {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.4);
+        }
+
+        70% {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 15px rgba(108, 99, 255, 0);
+        }
+
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(108, 99, 255, 0);
+        }
+
+        }
+
+        @@keyframes wave {
+            0%
+
+        {
+            background-position-x: 0%;
+        }
+
+        100% {
+            background-position-x: 100%;
+        }
+
+        }
+
+        @@keyframes gradientShift {
+            0%
+
+        {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+
+        }
+
+        /* Rotation Animation */
+        @@keyframes rotate {
+            from
+
+        {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+
+        }
+
+        .rotating {
+            animation: rotate 20s linear infinite;
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 900px) {
+            .about-section
+
+        {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            gap: 2.5rem;
+            align-items: center; /* centers content */
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        }
+
+
+        .about-hero h1 {
+            font-size: 2.8rem;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+        }
+
+        .navbar {
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .nav-links {
+            margin: 1rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .flip-card {
+            height: 350px;
+        }
+
+        .values-section {
+            padding: 2rem;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="d-flex justify-content-between align-items-center w-100">
+            <a asp-controller="Home" asp-action="Index" class="logo d-flex align-items-center" style="text-decoration: none; color: white;">
+                <img src="/images/ivy-removebg-preview.png" alt="Logo" style="height: 30px; margin-right: 10px;">
+                IVY Fashion Store
+            </a>
+
+            <nav class="nav-links d-flex align-items-center">
+                <a asp-controller="Home" asp-action="Index" class="mx-2">New & Featured</a>
+                @if (isAuthenticated)
+                {
+                    <a asp-controller="Home" asp-action="Gallery" class="mx-2">Men</a>
+                    <a asp-controller="Home" asp-action="Woman" class="mx-2">Woman</a>
+                    <a asp-controller="Home" asp-action="Cart" class="mx-2">Cart</a>
+                }
+            </nav>
+
+        <div class="nav-icons">
+        
+            @if (isAuthenticated)
+            {
+                <a asp-controller="Home" asp-action="Profile">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a asp-controller="Home" asp-action="Cart">
+           
+                </a>
+            }
+            else
+            {
+                <i class="fas fa-user"></i>
+              
+            }
+        </div>
+    </header>
+
+    <!-- About Us Hero Section -->
+    <section class="about-hero">
+        <h1>About IVY Fashion</h1>
+        <p>Where Style Meets Passion and Creativity</p>
+    </section>
+
+    <!-- About Content -->
+    <div class="about-content">
+        <!-- First Section -->
+        <section class="about-section">
+            <div class="about-text">
+                <h2>Our Beginning</h2>
+                <p>IVY Fashion was born in 2022 from the shared dream of two varsity friends who believed that style could be bold, creative, and accessible to everyone. What started as a simple idea in a university dorm has since grown into a thriving fashion store dedicated to bringing fresh, versatile, and high-quality clothing to our customers.</p>
+                <p>At IVY, we believe that fashion is more than just clothing—it's a form of self-expression, a boost of confidence, and a way to tell your unique story.</p>
+            </div>
+            <div class="about-image">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Founder 1" class="founder-img">
+                            <h3>Sarah Johnson</h3>
+                            <p>Co-Founder & CEO</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Sarah's Vision</h3>
+                            <p>"I wanted to create a brand that empowers people to express themselves through fashion without breaking the bank. Our journey began with a simple idea and a passion for style."</p>
+                            <div class="social-icons">
+                                <i class="fab fa-instagram"></i>
+                                <i class="fab fa-twitter"></i>
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Second Section -->
+        <section class="about-section">
+            <div class="about-image">
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Founder 2" class="founder-img">
+                            <h3>Michael Chen</h3>
+                            <p>Co-Founder & Creative Director</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Michael's Vision</h3>
+                            <p>"Fashion should be inclusive, creative, and sustainable. That's the foundation we built IVY on. Every piece tells a story and empowers the wearer."</p>
+                            <div class="social-icons">
+                                <i class="fab fa-instagram"></i>
+                                <i class="fab fa-twitter"></i>
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-text">
+                <h2>Our Journey</h2>
+                <p>From campus beginnings to a dynamic fashion destination, our journey is fueled by passion, innovation, and a commitment to style that resonates with everyone who walks through our doors.</p>
+                <p>Every piece in our collection is carefully selected to inspire individuality, empower creativity, and make you feel your best every day. We're constantly evolving, just like your personal style.</p>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="values-section">
+            <h2>Our Values</h2>
+            <p>These principles guide everything we do at IVY Fashion</p>
+
+            <div class="values-grid">
+                <div class="value-card floating">
+                    <i class="fas fa-star"></i>
+                    <h3>Quality</h3>
+                    <p>We never compromise on the quality of our products, ensuring you look and feel great in every piece.</p>
+                </div>
+
+                <div class="value-card floating" style="animation-delay: 0.5s;">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Creativity</h3>
+                    <p>We celebrate unique expression through innovative designs and style combinations that stand out.</p>
+                </div>
+
+                <div class="value-card floating" style="animation-delay: 1s;">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Sustainability</h3>
+                    <p>We're committed to ethical sourcing and reducing our environmental footprint at every step.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <div class="team-section">
+            <h2>Meet Our Team</h2>
+
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    <h3>Emma Wilson</h3>
+                    <p>Head Designer</p>
+                    <p>Bringing creative visions to life with innovative designs</p>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    <h3>David Kim</h3>
+                    <p>Marketing Director</p>
+                    <p>Spreading the word about IVY's unique fashion approach</p>
+                </div>
+
+                <div class="team-member">
+                    <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    <h3>Sophia Martinez</h3>
+                    <p>Customer Experience</p>
+                    <p>Ensuring every customer feels valued and inspired</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>IVY Fashion Store</h4>
+                <p>Leading a remarkable fashion experience that creates more happy in the world.</p>
+            </div>
+            <div>
+                <h5>Shop</h5>
+                <ul>
+                    <li>@Html.ActionLink("Men's Product", "Gallery", "Home")</li>
+                    <li>@Html.ActionLink("Women's Product", "Woman", "Home")</li>
+                    <li>@Html.ActionLink("Summer Edition", "Gallery", "Home")</li>
+                </ul>
+            </div>
+            <div>
+                <h5>Company</h5>
+                <ul>
+                    <li>@Html.ActionLink("About Us", "About", "Home")</li>
+                    <li>Investors</li>
+                    <li>News</li>
+                </ul>
+            </div>
+            <div>
+                <h5>Support</h5>
+                <ul>
+                    <li>Our Social Media</li>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/ivy.apparelsa" target="_blank">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/ivy.apparelsa/#" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com/ivyapparelsa" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@@ivy.apparelsa" target="_blank">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+
+
+                    </div>
+            </div>
+            </ul>
+        </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 IVY Fashion Store. All rights reserved.</p>
+
+        </div>
+
+    </footer>
+
+    <script>
+        // Animation for sections to appear on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const aboutSections = document.querySelectorAll('.about-section');
+            const valuesSection = document.querySelector('.values-section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            aboutSections.forEach(section => {
+                observer.observe(section);
+            });
+
+            if (valuesSection) {
+                observer.observe(valuesSection);
+            }
+
+            // Add floating animation to value cards with delays
+            const valueCards = document.querySelectorAll('.value-card');
+            valueCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.3}s`;
+            });
+
+            // Add hover effects to team members
+            const teamMembers = document.querySelectorAll('.team-member');
+            teamMembers.forEach(member => {
+                member.addEventListener('mouseenter', () => {
+                    member.style.transform = 'translateY(-15px) rotate(2deg)';
+                    member.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.2)';
+                });
+
+                member.addEventListener('mouseleave', () => {
+                    member.style.transform = '';
+                    member.style.boxShadow = '';
+                });
+            });
+
+            // Add rotating effect to social icons on hover
+            const socialIcons = document.querySelectorAll('.social-icons i');
+            socialIcons.forEach(icon => {
+                icon.addEventListener('mouseenter', () => {
+                    icon.style.animation = 'rotate 1s ease';
+                });
+
+                icon.addEventListener('mouseleave', () => {
+                    icon.style.animation = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

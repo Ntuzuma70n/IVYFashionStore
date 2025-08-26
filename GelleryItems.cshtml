@@ -1,0 +1,174 @@
+﻿@model List<IVY.Models.GalleryItem>
+@{
+    ViewData["Title"] = "Gallery";
+    bool isAuthenticated = User.Identity.IsAuthenticated;
+    string userName = User.Identity.Name;
+}
+
+<header class="navbar d-flex justify-content-between align-items-center px-4">
+    <a asp-controller="Home" asp-action="Index" class="logo">
+        <img src="/images/ivy-removebg-preview.png" alt="Logo" style="height: 30px; vertical-align: middle; margin-right: 10px;">
+        IVY Fashion Store
+    </a>
+
+    <nav class="nav-links d-flex align-items-center">
+        <a asp-controller="Home" asp-action="Index" class="mx-2">New & Featured</a>
+        @if (isAuthenticated)
+        {
+            <a asp-controller="Home" asp-action="Gallery" class="mx-2">Men</a>
+            <a asp-controller="Home" asp-action="Woman" class="mx-2">Woman</a>
+            <a asp-controller="Home" asp-action="Cart" class="mx-2">Cart</a>
+        }
+    </nav>
+
+    <div class="d-flex align-items-center">
+        <div class="nav-icons mr-3">
+            <i class="fas fa-search mx-2"></i>
+            @if (isAuthenticated)
+            {
+                <a asp-controller="Home" asp-action="UserLogin">
+                    <i class="fas fa-user mx-2"></i>
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Home" asp-action="UserLogin">
+                    <i class="fas fa-user mx-2"></i>
+                </a>
+            }
+            @if (isAuthenticated)
+            {
+                <a asp-controller="Home" asp-action="Cart">
+                    <i class="fas fa-shopping-cart mx-2"></i>
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Home" asp-action="UserLogin">
+                    <i class="fas fa-shopping-cart mx-2"></i>
+                </a>
+            }
+        </div>
+        @if (isAuthenticated)
+        {
+            <div class="d-flex align-items-center">
+                <span class="me-2">Welcome, @userName!</span>
+                <a asp-controller="Home" asp-action="Logout" class="btn btn-dark text-white">Logout</a>
+            </div>
+        }
+        else
+        {
+            <a asp-controller="Home" asp-action="UserLogin" class="btn btn-dark text-white">Login</a>
+        }
+    </div>
+</header>
+
+<section class="arrivals">
+    <h2 style="color: #696a6e; font-weight: bold;">Fashion Style Here To Elevate…</h2>
+
+    @if (TempData["CartMessage"] != null)
+    {
+        <div style="margin-bottom: 1rem; background-color: #d4edda; color: #155724; padding: 10px; border-radius: 6px; border: 1px solid #c3e6cb;">
+            @TempData["CartMessage"]
+        </div>
+    }
+
+    <div class="categories">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="Shirts">Shirts</button>
+        <button class="filter-btn" data-category="Shorts">Shorts</button>
+        <button class="filter-btn" data-category="Jackets">Jackets</button>
+        <button class="filter-btn" data-category="Hoodies">Hoodies</button>
+        <button class="filter-btn" data-category="Trousers">Trousers</button>
+        <button class="filter-btn" data-category="Shoes">Shoes</button>
+        <button class="filter-btn" data-category="Accessories">Accessories</button>
+    </div>
+
+    <div class="product-grid">
+        @foreach (var item in Model)
+        {
+            <div class="product-card1" data-category="@item.Category">
+                <img src="@item.ImageUrl" alt="@item.Name" />
+                <h4>@item.Name</h4>
+                <p>@item.Color</p>
+                <p>R@item.Price.ToString("N2")</p>
+                <form asp-controller="Home" asp-action="AddToCart" method="post">
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <button type="submit" class="add-to-cart">Add to Cart</button>
+                </form>
+            </div>
+        }
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>Fashion Store</h4>
+            <p>Leading a remarkable fashion experience that creates more happy in the world.</p>
+        </div>
+        <div>
+            <h5>Shop</h5>
+            <ul>
+                <li>Men's Product</li>
+                <li>Women's Product</li>
+                <li>Winter Edition</li>
+                <li>Accessories</li>
+                <li>Discounts</li>
+            </ul>
+        </div>
+        <div>
+            <h5>Company</h5>
+            <ul>
+                <li>About Us</li>
+                <li>Careers</li>
+                <li>Investors</li>
+                <li>News</li>
+            </ul>
+        </div>
+        <div>
+            <h5>Support</h5>
+            <ul>
+                <li>Order Status</li>
+                <li>Shipping & Delivery</li>
+                <li>Returns</li>
+                <li>Contact</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 IVY Fashion Store. All rights reserved.</p>
+        <div class="social-icons">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-pinterest"></i>
+        </div>
+    </div>
+</footer>
+
+@section Scripts {
+    <script>
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const productCards = document.querySelectorAll(".product-card1");
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const category = button.getAttribute("data-category");
+
+                filterButtons.forEach(btn => btn.classList.remove("active"));
+                button.classList.add("active");
+
+                productCards.forEach(card => {
+                    const itemCategory = card.getAttribute("data-category");
+
+                    if (category === "all" || category === itemCategory) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+}

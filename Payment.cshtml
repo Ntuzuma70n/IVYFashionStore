@@ -1,0 +1,86 @@
+﻿@model IVY.Models.PaymentViewModel
+
+@{
+    ViewData["Title"] = "Secure Payment";
+}
+
+@section Styles {
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+            .payment-container h2 {
+                text-align: center;
+                margin-bottom: 25px;
+                font-size: 28px;
+                color: #333;
+            }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            .submit-btn:hover {
+                background-color: #45a049;
+            }
+    </style>
+}
+
+<section class="payment-container">
+    <h2>Secure Payment with PayFast</h2>
+
+    <form asp-action="RedirectToPayFast" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Full Name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" placeholder="Email Address" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ItemName" class="form-label">Item</label>
+            <input asp-for="ItemName" class="form-control" readonly />
+            <span asp-validation-for="ItemName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Amount" class="form-label">Amount (ZAR)</label>
+            <input asp-for="Amount" class="form-control" readonly />
+            <span asp-validation-for="Amount" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="submit-btn">Proceed to PayFast</button>
+    </form>
+</section>

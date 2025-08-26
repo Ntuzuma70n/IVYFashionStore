@@ -1,0 +1,246 @@
+﻿@model IVY.Models.UserRegistration
+
+@{
+    ViewData["Title"] = "UserRegister";
+}
+
+<link rel="stylesheet" href="/css/site.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar d-flex justify-content-between align-items-center px-4">
+    <a asp-controller="Home" asp-action="Index" class="logo">
+        <img src="/images/ivy-removebg-preview.png" alt="Logo" style="height: 30px; vertical-align: middle; margin-right: 10px;">
+        IVY Fashion Store
+    </a>
+
+    <nav class="nav-links d-flex align-items-center">
+        <a asp-controller="Home" asp-action="Index" class="mx-2">New & Featured</a>
+    </nav>
+
+    <div class="d-flex align-items-center">
+        <div class="nav-icons mr-3">
+            <i class="fas fa-search mx-2"></i>
+            <i class="fas fa-user mx-2"></i>
+            <i class="fas fa-shopping-cart mx-2"></i>
+        </div>
+        <a asp-controller="Home" asp-action="UserLogin" class="btn btn-dark text-white">Login</a>
+    </div>
+</header>
+
+<!-- ===== REGISTER FORM ===== -->
+<div class="auth-container">
+    <h2>Create Account</h2>
+    <form asp-action="UserRegister" asp-controller="Home" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-group">
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-auth">Register</button>
+    </form>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>IVY Fashion Store</h4>
+            <p>Leading a remarkable fashion experience that creates more happy in the world.</p>
+        </div>
+        <div>
+            <h5>Shop</h5>
+            <ul>
+                <li>@Html.ActionLink("Men's Product", "Gallery", "Home")</li>
+                <li>@Html.ActionLink("Women's Product", "Woman", "Home")</li>
+                <li>@Html.ActionLink("Summer Edition", "Gallery", "Home")</li>
+            </ul>
+        </div>
+        <div>
+            <h5>Company</h5>
+            <ul>
+                <li>@Html.ActionLink("About Us", "About", "Home")</li>
+                <li>Investors</li>
+                <li>News</li>
+            </ul>
+        </div>
+        <div>
+            <h5>Support</h5>
+            <ul>
+                <li>Our Social Media</li>
+                <div class="social-icons">
+                <li><i class="fab fa-facebook"></i></li>
+                <li><i class="fab fa-instagram"></i></li>
+                <li><i class="fab fa-twitter"></i></li>
+                <li><i class="fab fa-pinterest"></i></li>
+        </div>
+        </ul>
+    </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 IVY Fashion Store. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/ivy.apparelsa" target="_blank">
+                <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://www.instagram.com/ivy.apparelsa/#" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://twitter.com/ivyapparelsa" target="_blank">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://www.tiktok.com/@@ivy.apparelsa" target="_blank">
+                <i class="fab fa-tiktok"></i>
+            </a>
+
+
+        </div>
+    </div>
+
+</footer>
+
+<!-- ===== REGISTER STYLES ===== -->
+<style>
+    body {
+        background: url('/images/img11.jpg') center/cover no-repeat;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* FORM CONTAINER */
+    .auth-container {
+        max-width: 400px;
+        margin: 100px auto;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        color: #fff;
+    }
+
+        .auth-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+    .form-group label {
+        font-weight: 600;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        color: #fff;
+    }
+
+        .form-control:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+    .btn-auth {
+        width: 100%;
+        padding: 10px;
+        background-color: black;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+
+        .btn-auth:hover {
+            background-color: #333;
+        }
+
+    .text-danger {
+        color: #ff4d4d;
+    }
+
+    /* FOOTER */
+    footer {
+        margin-top: 80px;
+        background: #111;
+        color: #ccc;
+        padding: 40px 0;
+    }
+
+    .footer-grid {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+
+        .footer-grid div {
+            margin-bottom: 20px;
+        }
+
+        .footer-grid h4, .footer-grid h5 {
+            color: #fff;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-grid li {
+            margin-bottom: 8px;
+        }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 30px;
+        border-top: 1px solid #444;
+        padding-top: 15px;
+    }
+
+    .social-icons i {
+        margin: 0 10px;
+        font-size: 18px;
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (ViewBag.Message != null)
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                Swal.fire({
+                    icon: '@(ViewBag.Message.Contains("Successful") ? "success" : "error")',
+                    title: '@(ViewBag.Message.Contains("Successful") ? "Success" : "Oops...")',
+                    text: "@ViewBag.Message",
+                    confirmButtonColor: '#000'
+                });
+            });
+        </script>
+    }
+}
