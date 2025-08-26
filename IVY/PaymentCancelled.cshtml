@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Cancel Payment";
+}
+
+<script>
+    window.onload = function () {
+        var confirmCancel = confirm("⚠️ Are you sure you want to cancel the payment?");
+        if (confirmCancel) {
+            alert("Payment Cancelled.");
+            window.location.href = '/';
+        } else {
+            // Optionally go back to previous page
+            window.history.back();
+        }
+    };
+</script>

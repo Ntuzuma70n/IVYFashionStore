@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Payment Success";
+}
+
+<script>
+    window.onload = function () {
+        alert("✅ Payment Successful! Thank you for your purchase.");
+        setTimeout(function () {
+            window.location.href = '/';
+        }, 2000); // Redirect after 2 seconds
+    };
+</script>
